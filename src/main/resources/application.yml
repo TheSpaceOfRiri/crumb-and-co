@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: crumb-and-co
+  datasource:
+    # Default database: MySQL (works with XAMPP: root user, empty password).
+    # Override with DB_USERNAME / DB_PASSWORD environment variables.
+    url: jdbc:mysql://localhost:3306/crumb_and_co?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Dhaka
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  port: ${PORT:8080}
+
+# ---------------------------------------------------------------------------
+# Crumb & Co. business configuration.
+# All values below are DEMO placeholders for evaluation. Replace them with the
+# real business details before going live. The frontend reads the public
+# values from GET /api/config, so there is exactly one place to change them.
+# ---------------------------------------------------------------------------
+crumb:
+  business-name: "Crumb & Co."
+  tagline: "Artisan Bakery & Café"
+  # DEMO phone number. Replace with the real WhatsApp business number.
+  phone-display: "+880 1700-000000"
+  whatsapp-number: "8801700000000"
+  email: "hello@crumbandco.example"
+  address: "House 12, Road 5, Banani, Dhaka 1213, Bangladesh"
+  # Verifiable demo map location (Banani, Dhaka). Change to the real address.
+  map-query: "Banani, Dhaka, Bangladesh"
+  base-url: "https://crumbandco.example"
+  facebook-url: "https://www.facebook.com/crumbandco"
+  instagram-url: "https://www.instagram.com/crumbandco"
+  hours:
+    - "Saturday – Thursday: 8:00 AM – 9:00 PM"
+    - "Friday: 3:00 PM – 9:00 PM"
+  delivery-info: "Delivery is available within Banani and nearby areas for orders confirmed on WhatsApp. The delivery charge depends on distance, so please ask our team for the exact amount."
+  custom-cake-info: "Custom celebration cakes are available with at least 2 days' notice. Popular flavours include red velvet, black forest, chocolate truffle and lemon. Prices depend on size and design, so message us on WhatsApp for a quote."
+
+# ---------------------------------------------------------------------------
+# CrumbBot LLM configuration (OpenAI-compatible chat completions API).
+# Default provider: Groq (fast, low-cost) with the openai/gpt-oss-20b model.
+# The API key stays on the backend and is never sent to the browser.
+# Set LLM_API_KEY to your Groq API key to enable the chatbot. Without it,
+# /api/chat returns a clear "not configured" error instead of pretending
+# to work. Any other OpenAI-compatible provider works by changing
+# LLM_BASE_URL and LLM_MODEL.
+# ---------------------------------------------------------------------------
+llm:
+  api-key: ${LLM_API_KEY:}
+  base-url: ${LLM_BASE_URL:https://api.groq.com/openai/v1}
+  model: ${LLM_MODEL:openai/gpt-oss-20b}

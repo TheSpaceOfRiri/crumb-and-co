@@ -1,0 +1,13 @@
+# Demo profile: runs the full website on an in-memory H2 database.
+# Use it to evaluate the site without installing MySQL:
+#   mvn spring-boot:run -Dspring-boot.run.profiles=demo
+# For production, use the default profile with MySQL instead.
+spring:
+  datasource:
+    url: jdbc:h2:mem:crumbdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
